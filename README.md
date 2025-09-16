@@ -18,6 +18,7 @@
     - **DELETE** `/api/users/{id}` (soft delete → `isActive = false`)
 - [x] Autenticación con **JWT**:
     - Solo el usuario dueño del `UUID` puede acceder a sus propios endpoints si presenta su **Bearer Token** válido.
+
 ### Técnicos
 - [x] Proyecto con **Spring Boot**
 - [x] Java 8+ (implementado con Java 17)
