@@ -8,6 +8,3 @@ on:
 jobs:
  ci-template:
    uses: rodrigo115m/github-workflows/.github/workflows/example.yml@main
-   with:
-     run_tests: true
-   secrets: inherit
