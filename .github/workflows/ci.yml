@@ -4,7 +4,7 @@ on:
     branches: [ main, develop, ci-pipeline-poc ]
   pull_request:
     branches: [ main, develop, ci-pipeline-poc ]
-  workflows_dispatch:
+  workflow_dispatch:
 jobs:
   build:
     uses: rodrigo115m/github-workflows/.github/workflows/npm.yml@main
