@@ -1,10 +1,19 @@
 name: Harbor Template
 on:
- push:
-   branches: [ main, develop, ci-pipeline-poc ]
- pull_request:
-   branches: [ main, develop, ci-pipeline-poc ]
+  push:
+    branches: [ main, develop, ci-pipeline-poc ]
+  pull_request:
+    branches: [ main, develop, ci-pipeline-poc ]
+  workflows_dispatch:
 jobs:
-  HarborCICD:
-    uses: rodrigo115m/github-workflows/.github/workflows/cicd-harbor.yml@main
+  build:
+    uses: rodrigo115m/github-workflows/.github/workflows/npm.yml@main
     secrets: inherit
+  sonar:
+    uses: rodrigo115m/github-workflows/.github/workflows/sonar.yml@main
+    secrets: inherit
+    needs: build
+  registry:
+    uses: rodrigo115m/github-workflows/.github/workflows/registryHarbor.yml@main
+    secrets: inherit
+    needs: sonar
