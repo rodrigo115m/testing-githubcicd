@@ -30,4 +30,4 @@
 - [x] Pruebas unitarias y de integración básicas
 ### Requisitos deseables
 - [x] Autenticación con **JWT** (implementado en todos los endpoints protegidos)
-- [x] Documentación con **Swagger UI** (`/swagger-ui/index.html`)  
+- [x] Documentación con **Swagger UI** (`/swagger-ui/index.html`) 
