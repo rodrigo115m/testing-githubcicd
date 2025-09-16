@@ -5,16 +5,4 @@ on:
   pull_request:
    branches: [ main, develop, ci-pipeline-poc ]
   workflow_dispatch:
-  
-jobs:
-  build:
-    uses: rodrigo115m/github-workflows/.github/workflows/npm.yml@main
-    secrets: inherit
-  sonar:
-    uses: rodrigo115m/github-workflows/.github/workflows/sonar.yml@main
-    secrets: inherit
-    needs: build
-  registry:
-    uses: rodrigo115m/github-workflows/.github/workflows/registryHarbor.yml@main
-    secrets: inherit
-    needs: sonar
+uses: rodrigo115m/github-workflows/.github/workflows/npm.yml@main
