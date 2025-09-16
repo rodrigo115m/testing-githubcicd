@@ -5,5 +5,5 @@ on:
  pull_request:
    branches: [ main, develop ]
 jobs:
-  call-workflow:
+  build-test:
     uses: rodrigo115m/github-workflows/.github/workflows/ci.yml@main
