@@ -7,6 +7,14 @@ on:
   workflow_dispatch:
   
 jobs:
-  HarborCICD:
-    uses: rodrigo115m/github-workflows/.github/workflows/cicd-harbor.yml@main
+  build:
+    uses: ./.github/workflows/npm.yml@main
     secrets: inherit
+  sonar:
+    uses: ./.github/workflows/sonar.yml@main
+    secrets: inherit
+    needs: build
+  registry:
+    uses: ./.github/workflows/registryHarbor.yml@main
+    secrets: inherit
+    needs: sonar
