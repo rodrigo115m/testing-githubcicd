@@ -6,4 +6,4 @@ on:
    branches: [ main, develop ]
 jobs:
   build-test:
-    uses: rodrigo115m/github-workflows/.github/workflows/ci.yml@main
+    uses: rodrigo115m/github-workflows/ci.yml@main
