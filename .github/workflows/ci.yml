@@ -1,16 +1,10 @@
-name: Reuse CI from template
+name: Harbor Template
 on:
  push:
    branches: [ main, develop, ci-pipeline-poc ]
  pull_request:
    branches: [ main, develop, ci-pipeline-poc ]
 jobs:
-  build:
-    uses: rodrigo115m/github-workflows/.github/workflows/npm.yml@main
-    secrets: inherit
-  sonar:
-    uses: rodrigo115m/github-workflows/.github/workflows/sonar.yml@main
-    secrets: inherit
-  registry:
-    uses: rodrigo115m/github-workflows/.github/workflows/registryHarbor.yml@main
+  HarborCICD:
+    uses: rodrigo115m/github-workflows/.github/workflows/cicd-harbor.yml@main
     secrets: inherit
