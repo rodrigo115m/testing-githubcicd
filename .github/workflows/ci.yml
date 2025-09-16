@@ -7,7 +7,7 @@ on:
   
 jobs:
   build:
-    
+    uses: rodrigo115m/github-workflows/.github/workflows/npm.yml@main
     secrets: inherit
   sonar:
     uses: rodrigo115m/github-workflows/.github/workflows/sonar.yml@main
