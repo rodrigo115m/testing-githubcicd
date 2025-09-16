@@ -1,11 +1,16 @@
 name: Reuse CI from template
-
 on:
  push:
    branches: [ main, develop, ci-pipeline-poc ]
  pull_request:
    branches: [ main, develop, ci-pipeline-poc ]
 jobs:
- ci-template:
-   uses: rodrigo115m/github-workflows/.github/workflows/example.yml@main
-   secrets: inherit
+  build:
+    uses: rodrigo115m/github-workflows/.github/workflows/npm.yml@main
+    secrets: inherit
+  sonar:
+    uses: rodrigo115m/github-workflows/.github/workflows/sonar.yml@main
+    secrets: inherit
+  registry:
+    uses: rodrigo115m/github-workflows/.github/workflows/registryHarbor.yml@main
+    secrets: inherit
