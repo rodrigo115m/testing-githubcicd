@@ -11,6 +11,8 @@ jobs:
    permissions:
      contents: read
    steps:
+     - name: Access Repository Variable
+       run: echo "Repository Variable Value ${{ vars.MS_NAME }}"
      - name: Checkout
        uses: actions/checkout@v4
      - name: Validate Gradle Wrapper
@@ -23,8 +25,6 @@ jobs:
          cache: gradle
      - name: Setup Gradle
        uses: gradle/actions/setup-gradle@v3
-     - name: Access Repository Variable
-       run: echo "Repository Variable Value ${{ vars.MS_NAME }}"
      # 🔧 Normaliza EOL a LF y asegura permisos
      - name: Prepare gradlew
        run: |
