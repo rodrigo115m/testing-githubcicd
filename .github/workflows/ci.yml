@@ -12,7 +12,7 @@ on:
       - main
       - develop
       - staging
-      - feature/* 
+      - feature/**
   
 jobs:
   build:
