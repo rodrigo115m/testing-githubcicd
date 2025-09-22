@@ -1,7 +1,6 @@
 on:
   push:
     branches:
-      - feature/*
       - develop
       - staging
       - main
@@ -13,6 +12,7 @@ on:
       - main
       - develop
       - staging
+      - feature/* 
   
 jobs:
   build:
