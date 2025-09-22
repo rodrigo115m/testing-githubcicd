@@ -2,6 +2,9 @@ on:
   push:
     branches:
       - feature/*
+      - develop
+      - staging
+      - main
   pull_request:
     branches:
       - develop
