@@ -1,12 +1,12 @@
 on:
   push:
     branches:
+      - feature/*
+  pull_request:
+    branches:
       - develop
       - staging
       - main
-  pull_request:
-    branches:
-      - feature/*
   workflow_dispatch:
     branches:
       - main
