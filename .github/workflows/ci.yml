@@ -8,8 +8,6 @@ on:
   pull_request:
     branches:
       - develop
-      - staging
-      - main
   workflow_dispatch:
     branches:
       - main
