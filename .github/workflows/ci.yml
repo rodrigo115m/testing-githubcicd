@@ -9,7 +9,6 @@ jobs:
   build:
     uses: rodrigo115m/github-workflows/.github/workflows/npm.yml@main
     secrets: inherit
-    environment: github.ref_name
   sonar:
     uses: rodrigo115m/github-workflows/.github/workflows/sonar.yml@main
     secrets: inherit
