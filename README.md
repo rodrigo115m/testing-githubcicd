@@ -1,5 +1,4 @@
 ## ✅ Requisitos oficiales abordados – Evaluación Java
-
 ### Funcionales
 - [x] Exponer un endpoint **POST** `/api/users/register` que reciba un JSON con usuario y teléfonos
 - [x] Validar formato de correo (`aaaaaaa@dominio.cl`)
