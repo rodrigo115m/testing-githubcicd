@@ -4,6 +4,10 @@ on:
   pull_request:
    branches: [ main, develop, ci-pipeline-poc ]
   workflow_dispatch:
+    branches:
+      - main
+      - develop
+      - staging
   
 jobs:
   build:
