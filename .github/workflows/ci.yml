@@ -15,12 +15,6 @@ on:
       - feature/**
   
 jobs:
-  permissions:
-      contents: read
-      packages: write
-      attestations: write
-      id-token: write
-      #
   build:
     uses: rodrigo115m/github-workflows/.github/workflows/npm.yml@main
     secrets: inherit
@@ -32,3 +26,9 @@ jobs:
     uses: rodrigo115m/github-workflows/.github/workflows/registryHarbor.yml@main
     secrets: inherit
     needs: sonar
+    permissions:
+      contents: read
+      packages: write
+      attestations: write
+      id-token: write
+      #
