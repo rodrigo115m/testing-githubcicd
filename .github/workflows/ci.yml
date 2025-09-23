@@ -15,6 +15,12 @@ on:
       - feature/**
   
 jobs:
+  permissions:
+      contents: read
+      packages: write
+      attestations: write
+      id-token: write
+      #
   build:
     uses: rodrigo115m/github-workflows/.github/workflows/npm.yml@main
     secrets: inherit
