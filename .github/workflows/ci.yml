@@ -1,10 +1,28 @@
-name: CI
 on:
- push:
-   branches: [ main, develop, ci-pipeline-poc ]
- pull_request:
-   branches: [ main, develop ]
- workflow_dispatch:
+  push:
+    branches:
+      - develop
+      - staging
+      - main
+  pull_request:
+    branches:
+      - develop
+  workflow_dispatch:
+    branches:
+      - main
+      - develop
+      - staging
+      - feature/**
+  
 jobs:
-  call-workflow-passing-data:
-    uses: rodrigo115m/github-workflows/.github/workflows/ci.yml@main
+  build:
+    uses: rodrigo115m/github-workflows/.github/workflows/npm.yml@main
+    secrets: inherit
+  sonar:
+    uses: rodrigo115m/github-workflows/.github/workflows/sonar.yml@main
+    secrets: inherit
+    needs: build
+  registry:
+    uses: rodrigo115m/github-workflows/.github/workflows/registryHarbor.yml@main
+    secrets: inherit
+    needs: sonar
