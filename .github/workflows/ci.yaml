@@ -1,0 +1,10 @@
+name: CI
+on:
+ push:
+   branches: [ main, develop, ci-pipeline-poc ]
+ pull_request:
+   branches: [ main, develop ]
+ workflow_dispatch:
+jobs:
+  call-workflow-passing-data:
+    uses: rodrigo115m/github-workflows/.github/workflows/ci.yml@main
