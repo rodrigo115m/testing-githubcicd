@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: testing-githubcicd
-          image: ghcr.io/rodrigo115m/testing-githubcicd:sha256-c9a362a5dfd4bab9f13d8957c89aae14e111a16bb578fe1f2127c541eb0f46a9
+          image: ghcr.io/rodrigo115m/testing-githubcicd:develop
           ports:
             - containerPort: 3000
           env:
