@@ -1,7 +1,6 @@
 on:
   push:
     branches:
-      - feature/*
       - develop
       - staging
       - main
@@ -13,6 +12,7 @@ on:
       - main
       - develop
       - staging
+      - feature/**
   
 jobs:
   build:
@@ -26,3 +26,9 @@ jobs:
     uses: rodrigo115m/github-workflows/.github/workflows/registryHarbor.yml@main
     secrets: inherit
     needs: sonar
+    permissions:
+      contents: read
+      packages: write
+      attestations: write
+      id-token: write
+      #
