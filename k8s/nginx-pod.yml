@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: testing-githubcicd
+  name: in-cluster
   labels:
     app: testing-githubcicd
 spec:
@@ -33,7 +33,7 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: testing-githubcicd
+  name: in-cluster
 spec:
   type: ClusterIP
   selector:
