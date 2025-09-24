@@ -1,7 +1,8 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: argocd
+  name: testing-githubcicd
+  namespace: argocd
   labels:
     app: testing-githubcicd
 spec:
@@ -33,7 +34,8 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: argocd
+  name: testing-githubcicd
+  namespace: argocd
 spec:
   type: ClusterIP
   selector:
