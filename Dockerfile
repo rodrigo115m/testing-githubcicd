@@ -1,5 +1,5 @@
 # Usar la imagen base de Node.js
-FROM node:14
+FROM node:16.9.0
 
 # Crear y establecer el directorio de trabajo
 WORKDIR /usr/src/app
@@ -17,4 +17,4 @@ COPY . .
 EXPOSE 3000
 
 # Comando para ejecutar la aplicación
-CMD ["node", "app.js"]
+CMD ["node", "app/app.js"]

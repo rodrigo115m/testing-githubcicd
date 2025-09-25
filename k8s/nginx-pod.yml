@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: testing-githubcicd
+  namespace: argocd
+  labels:
+    app: testing-githubcicd
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: testing-githubcicd
+  template:
+    metadata:
+      labels:
+        app: testing-githubcicd
+    spec:
+      containers:
+        - name: testing-githubcicd
+          image: ghcr.io/rodrigo115m/testing-githubcicd:develop
+          ports:
+            - containerPort: 3000
+          env:
+            - name: NODE_ENV
+              value: "production"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
+--- 
+apiVersion: v1
+kind: Service
+metadata:
+  name: testing-githubcicd
+  namespace: argocd
+spec:
+  type: ClusterIP
+  selector:
+    app: testing-githubcicd
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3000
+ 
